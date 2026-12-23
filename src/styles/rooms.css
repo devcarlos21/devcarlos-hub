@@ -384,7 +384,7 @@
 }
 
 .pf-dir__row + .pf-dir__row {
-  border-top: 1px dashed rgb(185 204 238 / 0.35);
+  border-top: 1px dashed color-mix(in srgb, var(--grid-major) 35%, transparent);
 }
 
 .rm .pf-dir__link {
@@ -895,7 +895,7 @@
   top: 10px;
   bottom: 10px;
   width: 8px;
-  background-image: linear-gradient(rgb(185 204 238 / 0.45) 0 4px, transparent 4px 14px);
+  background-image: linear-gradient(color-mix(in srgb, var(--grid-major) 45%, transparent) 0 4px, transparent 4px 14px);
   background-size: 4px 14px;
   background-repeat: repeat-y;
   background-position: center top;
@@ -943,7 +943,7 @@
   min-height: 84px;
   padding: 10px 8px;
   background: color-mix(in srgb, var(--ink) 82%, var(--race));
-  border: 1px solid rgb(185 204 238 / 0.28);
+  border: 1px solid color-mix(in srgb, var(--grid-major) 28%, transparent);
   border-radius: var(--radius);
 }
 
@@ -1024,7 +1024,7 @@
 .nf-unit__vent {
   flex: none;
   width: 26px;
-  background: repeating-linear-gradient(90deg, rgb(185 204 238 / 0.32) 0 2px, transparent 2px 5px);
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--grid-major) 32%, transparent) 0 2px, transparent 2px 5px);
   border-radius: var(--radius);
 }
 
@@ -1650,10 +1650,10 @@ html:not(.motion-off) [data-motion='on'] .st-cat__eyes {
   background-color: var(--paper);
   /* Guilloche-like security print. */
   background-image:
-    repeating-radial-gradient(circle at 105% -10%, transparent 0 10px, rgb(231 238 251 / 0.9) 10px 11px),
+    repeating-radial-gradient(circle at 105% -10%, transparent 0 10px, color-mix(in srgb, var(--race-100) 90%, transparent) 10px 11px),
     linear-gradient(135deg, var(--race-100), var(--paper) 60%);
   box-shadow:
-    inset 0 0 0 5px rgb(255 255 255 / 0.85),
+    inset 0 0 0 5px color-mix(in srgb, var(--paper) 85%, transparent),
     inset 0 0 0 6.5px var(--grid-major);
 }
 
@@ -1663,7 +1663,7 @@ html:not(.motion-off) [data-motion='on'] .st-cat__eyes {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.55) 48%, transparent 58%);
+  background: linear-gradient(115deg, transparent 38%, color-mix(in srgb, var(--paper) 55%, transparent) 48%, transparent 58%);
 }
 
 /* Punched slot for the lanyard clip. */

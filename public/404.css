@@ -12,6 +12,22 @@
   --font-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }
+
+/* Dark: the same blueprint at night. Only tokens change; screen only, so print stays light. */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #0b1326;
+    --grid: #15213b;
+    --grid-major: #263a63;
+    --race: #6b97ff;
+    --race-700: #9db9ff;
+    --race-100: #15264b;
+    --ink: #e4ebf8;
+    --muted: #9aa8c2;
+  }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 body {
   margin: 0;
