@@ -1,0 +1,22 @@
+{
+  "name": "la-torre",
+  "version": "1.0.0",
+  "private": true,
+  "description": "La Torre — illustrated-building developer portfolio template (Vite + TypeScript + GSAP)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.node.json",
+    "check": "tsc --noEmit && tsc -p tsconfig.node.json && vite build"
+  },
+  "dependencies": {
+    "gsap": "3.12.5"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "vite": "6.3.5"
+  },
+  "packageManager": "pnpm@12.18.0"
+}
