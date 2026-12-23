@@ -592,3 +592,24 @@ body.mode-quick .rooms {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+
+/* ───────── Footer: owner line + template credit ───────── */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-5);
+  padding: var(--s-4) var(--gutter);
+  border-top: var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+.site-footer p {
+  margin: 0;
+}
+.site-footer a {
+  color: var(--race);
+  text-underline-offset: 3px;
+}

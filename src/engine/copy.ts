@@ -16,4 +16,6 @@ export const ui = {
   introLabel: 'Control horario',
   introGo: '¡VÁMONOS!',
   introSkip: 'Toca o presiona una tecla para saltar',
+  // Template credit (footer). Keeping it is appreciated, not required (MIT).
+  credit: { before: 'Hecho con la plantilla', name: 'La Torre', by: 'de', author: 'devcarlos21', url: 'https://github.com/devcarlos21/devcarlos-hub', authorUrl: 'https://github.com/devcarlos21' },
 }

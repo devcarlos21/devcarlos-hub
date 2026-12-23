@@ -322,3 +322,13 @@ export function renderChrome(): string {
     <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
     <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>`
 }
+
+/* ────────────────────────── Footer ────────────────────────── */
+
+export function renderFooter(): string {
+  const c = ui.credit
+  return `<footer class="site-footer">
+        <p class="site-footer__owner">© ${new Date().getFullYear()} ${esc(person.name)}</p>
+        <p class="site-footer__credit">${esc(c.before)} <a href="${esc(c.url)}" rel="noopener">${esc(c.name)}</a> ${esc(c.by)} <a href="${esc(c.authorUrl)}" rel="noopener">${esc(c.author)}</a></p>
+      </footer>`
+}

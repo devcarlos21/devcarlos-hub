@@ -13,6 +13,7 @@ const SITE_URL = process.env.SITE_URL?.trim().replace(/\/+$/, '') || undefined
  *   <!--QUICK-->  quick-view cover + index   (src/engine/markup.ts)
  *   <!--ROOMS-->  every room, renderAllRooms() (src/rooms/index.ts)
  *   <!--CHROME--> room shell, doorway, elevator, intro, live regions
+ *   <!--FOOTER--> owner line + template credit (src/engine/markup.ts)
  *
  * Modules are loaded through Vite's SSR loader so TS, imports (and future CSS imports in
  * rooms) resolve the same way as in the app: the dev server's own loader in `vite`,
@@ -30,6 +31,7 @@ interface MarkupModule {
   renderWorld(): string
   renderQuick(): string
   renderChrome(): string
+  renderFooter(): string
 }
 
 function staticHtml(): Plugin {
@@ -74,6 +76,7 @@ function staticHtml(): Plugin {
             QUICK: markup.renderQuick(),
             ROOMS: rooms.renderAllRooms(),
             CHROME: markup.renderChrome(),
+            FOOTER: markup.renderFooter(),
           }
           let out = html
           for (const [key, value] of Object.entries(parts)) {
