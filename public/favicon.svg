@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="4" fill="#1452cc"/>
+  <rect x="24" y="0" width="5" height="64" fill="#ffffff"/>
+  <rect x="35" y="0" width="5" height="64" fill="#ffffff"/>
+  <rect x="8" y="18" width="48" height="28" rx="2" fill="#0b1730"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Archivo, 'Arial Black', Arial, sans-serif" font-weight="800" font-size="22" fill="#ffffff" letter-spacing="1">JD</text>
+</svg>
