@@ -1,0 +1,68 @@
+/* Design tokens — La Torre. Shared by engine + rooms. Owner: orchestrator. */
+:root {
+  color-scheme: light;
+
+  /* Color */
+  --paper: #ffffff;
+  --grid: #dce6f7;
+  --grid-major: #b9ccee;
+  --race: #1452cc; /* azul carreras — 6.6:1 sobre blanco */
+  --race-700: #0d3a94;
+  --race-100: #e7eefb;
+  --ink: #0b1730;
+  --muted: #56647e;
+  --lamp: #ffc21a; /* acento faro — <2 % de superficie, nunca texto ni botones */
+
+  /* Type */
+  --font-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: clamp(1.5rem, 1.2rem + 1vw, 1.75rem);
+  --fs-3xl: clamp(1.75rem, 1.3rem + 1.6vw, 2.25rem);
+  --fs-4xl: clamp(2.1rem, 1.4rem + 2.6vw, 3rem);
+  --fs-5xl: clamp(2.5rem, 1.5rem + 4vw, 4rem);
+  --fs-6xl: clamp(3rem, 1.5rem + 6vw, 5.5rem);
+
+  /* Space (base 4px) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+  --gutter: 24px;
+  --room-max: 1200px;
+
+  /* Shape */
+  --radius: 2px;
+  --radius-pill: 999px;
+  --line: 1.5px solid var(--ink);
+  --line-guide: 1px dashed var(--grid-major);
+  --lift: 4px 4px 0 var(--ink);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Layering */
+  --z-world: 1;
+  --z-room: 20;
+  --z-doorway: 30;
+  --z-elevator: 40;
+  --z-header: 50;
+  --z-intro: 100;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: 16px;
+  }
+}

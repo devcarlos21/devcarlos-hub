@@ -1,0 +1,474 @@
+/* Room shell, elevator panel / bottom sheet, doorway layer, elevator doors, intro. Owner: engine. */
+
+/* ───────── Room shell ───────── */
+.room-shell {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-room);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-attachment: local;
+}
+
+.room-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  height: var(--bar-h);
+  padding: 0 var(--gutter);
+  background: var(--paper);
+  border-bottom: var(--line);
+}
+.room-bar__back,
+.room-bar__elev {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  background: var(--paper);
+  border: var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-weight: 600;
+  font-stretch: 75%;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.room-bar__back:hover,
+.room-bar__elev:hover {
+  background: var(--race-100);
+}
+.room-bar__back-short {
+  display: none;
+}
+.room-bar__arrow {
+  font-family: var(--font-mono);
+  font-size: 1.25em;
+  line-height: 1;
+}
+.room-bar__plate {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 6px var(--s-3);
+  border: 1.5px dashed var(--muted);
+  border-radius: var(--radius);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+.room-bar__elev {
+  display: none;
+  margin-left: auto;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.room-bar__elev:hover {
+  background: var(--race-700);
+}
+
+.room-shell__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  align-items: start;
+  max-width: calc(var(--room-max) + 210px + var(--gutter));
+  margin-inline: auto;
+}
+.room-stage {
+  min-width: 0;
+}
+
+/* Elevator panel (side on desktop) */
+.elev-panel {
+  position: sticky;
+  top: calc(var(--bar-h) + var(--s-5));
+  margin: var(--s-7) var(--gutter) var(--s-7) 0;
+  padding: var(--s-3);
+  background: var(--paper);
+  border: var(--line);
+  border-radius: var(--radius);
+}
+.elev-panel__title {
+  margin-bottom: var(--s-2);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.elev-panel__list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.elev-btn {
+  display: grid;
+  grid-template-columns: 2.6em 1fr;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 40px;
+  padding: 4px var(--s-2) 4px 4px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+}
+.elev-btn:hover {
+  background: var(--race-100);
+  color: var(--ink);
+}
+.elev-btn__code {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border: var(--line);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+.elev-btn__label {
+  font-size: var(--fs-xs);
+}
+.elev-btn[aria-current='page'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.elev-btn[aria-current='page'] .elev-btn__code {
+  border-color: var(--paper);
+}
+
+.sheet-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-room) + 4);
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+@media (max-width: 767px) {
+  .room-bar {
+    gap: var(--s-2);
+  }
+  .room-bar__back-long {
+    display: none;
+  }
+  .room-bar__back-short {
+    display: inline;
+  }
+  .room-bar__back,
+  .room-bar__elev {
+    padding: 0 var(--s-2);
+    font-size: var(--fs-xs);
+  }
+  .room-bar__plate {
+    padding: 4px var(--s-2);
+    font-size: var(--fs-xs);
+  }
+  .room-bar__elev {
+    display: inline-flex;
+  }
+  .room-shell__body {
+    display: block;
+  }
+  /* Bottom sheet */
+  .elev-panel {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: calc(var(--z-room) + 5);
+    max-height: 72svh;
+    margin: 0;
+    padding: var(--s-4) var(--gutter) max(var(--s-5), env(safe-area-inset-bottom));
+    overflow-y: auto;
+    border-width: 1.5px 0 0;
+    border-radius: 0;
+    transform: translateY(105%);
+    visibility: hidden;
+    transition:
+      transform 0.3s var(--ease-out),
+      visibility 0s linear 0.3s;
+  }
+  .elev-panel.is-open {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .elev-panel__list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .elev-btn {
+    min-height: 48px;
+  }
+}
+.motion-off .elev-panel {
+  transition: none;
+}
+
+/* ───────── Doorway layer: the tower door redrawn crisp at viewport size ─────────
+   Geometry comes from the real door (engine/transitions.ts → placeDoorway): --line / --seam /
+   --radius are the door's 1.5px border, 1px seam and 2px radius times the zoom; --bay-* place the
+   bay's dashed guides. The frame's box-shadow is the wall with the door as a hole in it. */
+.doorway {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-doorway);
+  overflow: hidden;
+  pointer-events: none;
+}
+.doorway__frame {
+  --line: 8px;
+  --seam: 5px;
+  --radius: 10px;
+  --bay-l: -60%;
+  --bay-w: 220%;
+  --bay-t: -40%;
+  position: absolute;
+  display: flex;
+  box-sizing: border-box;
+  perspective: 1200px;
+  border: var(--line) solid var(--ink);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  box-shadow: 0 0 0 400vmax var(--paper);
+}
+/* Bay guides (dashed, like .bay's border-inline) */
+.doorway__frame::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: calc(var(--bay-l) - var(--line));
+  top: calc(var(--bay-t) - var(--line));
+  bottom: 0;
+  width: var(--bay-w);
+  box-sizing: border-box;
+  border-inline: var(--seam) dashed var(--grid-major);
+}
+/* Floor slab under the door (next floor's top border) */
+.doorway__frame::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: -400vw;
+  right: -400vw;
+  height: var(--line);
+  background: var(--ink);
+}
+/* Slab above the bay (this floor's top border) */
+.doorway__ceiling {
+  position: absolute;
+  top: calc(var(--bay-t) - var(--line) * 2);
+  left: -400vw;
+  right: -400vw;
+  height: var(--line);
+  background: var(--ink);
+}
+.doorway__frame::before,
+.doorway__frame::after,
+.doorway__ceiling,
+.doorway__unit {
+  transition: opacity 0.12s linear;
+}
+.doorway__frame {
+  transition: border-color 0.12s linear;
+}
+/* Walking through: the frame lines would ghost over the room while the layer fades out. */
+.doorway__frame.is-walking {
+  border-color: transparent;
+}
+.doorway__frame.is-walking::before,
+.doorway__frame.is-walking::after,
+.doorway__frame.is-walking .doorway__ceiling,
+.doorway__frame.is-walking .doorway__unit {
+  opacity: 0;
+}
+.doorway__unit {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.doorway__spill {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  background: radial-gradient(ellipse at 50% 55%, var(--paper) 0%, color-mix(in srgb, var(--race-100) 75%, transparent) 55%, transparent 85%);
+}
+.doorway__leaf {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  overflow: hidden;
+  background: var(--race);
+  backface-visibility: visible;
+}
+.doorway__leaf--l {
+  border-right: var(--seam) solid var(--ink);
+  border-top-left-radius: max(0px, calc(var(--radius) - var(--line)));
+}
+.doorway__leaf--r {
+  border-top-right-radius: max(0px, calc(var(--radius) - var(--line)));
+}
+.doorway__stripe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 18%;
+  background: var(--paper);
+}
+.doorway__leaf--l .doorway__stripe {
+  right: 16%;
+}
+.doorway__leaf--r .doorway__stripe {
+  left: 16%;
+}
+
+/* ───────── Elevator ───────── */
+.elevator {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-elevator);
+  overflow: hidden;
+  pointer-events: none;
+}
+.elevator__door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background-color: var(--ink);
+  background-image: linear-gradient(90deg, transparent calc(100% - 2px), var(--race-700) calc(100% - 2px));
+  background-size: 25% 100%;
+}
+.elevator__door--l {
+  left: 0;
+  border-right: 1.5px solid var(--race-700);
+}
+.elevator__door--r {
+  right: 0;
+  border-left: 1.5px solid var(--race-700);
+}
+.elevator__display {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-5);
+  background: var(--ink);
+  border: 1.5px solid var(--race);
+  border-radius: var(--radius);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--fs-2xl);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* ───────── Intro "Control horario SS1" ───────── */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--ink);
+  cursor: pointer;
+}
+.intro__board {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
+  width: min(420px, 86vw);
+  padding: var(--s-5) var(--s-5) var(--s-6);
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--race);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--race-700);
+  text-align: center;
+}
+.intro__stage {
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: var(--fs-2xl);
+  letter-spacing: 0.02em;
+}
+.intro__label {
+  font-weight: 600;
+  font-stretch: 75%;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.intro__go {
+  margin-top: var(--s-2);
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: var(--fs-4xl);
+  line-height: 1;
+  color: var(--race);
+  opacity: 0;
+}
+.intro__sweep {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 135vw;
+  background: var(--race);
+}
+.intro__stripe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4.5%;
+  background: var(--paper);
+}
+.intro__stripe:first-child {
+  left: 43%;
+}
+.intro__stripe:last-child {
+  left: 51%;
+}
+.intro__skip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(var(--s-5), env(safe-area-inset-bottom));
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--grid-major);
+}

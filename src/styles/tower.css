@@ -1,0 +1,834 @@
+/* Tower scene — illustrated building (HTML/CSS + inline SVG, no raster). Owner: engine.
+   Geometry is driven by --fh (floor height). Desktop: the scene fits 100svh − header.
+   Mobile (<768px): tower is 92vw wide, still fits 100svh − header, floors ≥ 48px. */
+
+.scene-wrap {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.scene {
+  /* 8 floors + roof 1.15 + street .55 + .5 of ground under B1 = 10.2 floor heights */
+  --fh: clamp(44px, min((100svh - var(--header-h) - 40px) / 10.2, (100cqi - 250px) / 7.7), 86px);
+  --tw: calc(var(--fh) * 5.4);
+  --roof-h: calc(var(--fh) * 1.15);
+  --street-h: calc(var(--fh) * 0.55);
+  --left-room: calc(var(--fh) * 2.3);
+  --plate-room: 230px;
+  position: relative;
+  height: calc(100svh - var(--header-h));
+  min-height: 480px;
+  padding-bottom: calc(var(--fh) * 0.5);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* ───────── Skyline (parallax on desktop) ───────── */
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.skyline {
+  position: absolute;
+  left: -3%;
+  width: 106%;
+  max-width: none;
+  bottom: calc(var(--fh) + var(--street-h) * 0.6);
+}
+.skyline--far {
+  height: 46%;
+}
+.skyline--near {
+  height: 30%;
+}
+.skyline__blocks rect {
+  stroke: var(--grid-major);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.skyline--far .skyline__blocks rect {
+  fill: var(--paper);
+  fill-opacity: 0.55;
+}
+.skyline--near .skyline__blocks rect {
+  fill: var(--grid);
+  fill-opacity: 0.7;
+}
+.skyline__line {
+  fill: none;
+  stroke: var(--grid-major);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ───────── Tower body ───────── */
+.tower {
+  position: relative;
+  z-index: 1;
+  width: var(--tw);
+  margin-left: var(--left-room);
+  margin-right: var(--plate-room);
+  flex: none;
+}
+
+.tower__nav {
+  display: block;
+}
+
+.floors {
+  display: flex;
+  flex-direction: column-reverse;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.level {
+  position: relative;
+  height: var(--fh);
+}
+
+.floor {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 100%;
+  background: var(--paper);
+  border: var(--line);
+  border-bottom: 0;
+  color: var(--ink);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+.floor:hover {
+  color: var(--ink);
+}
+.floors--above .level--pb .floor {
+  border-bottom: var(--line);
+}
+.floors--below .level:first-child .floor {
+  border-bottom: var(--line);
+}
+.floor:focus-visible {
+  z-index: 3;
+  outline: 2px solid var(--race);
+  outline-offset: 3px;
+}
+
+/* Hover / focus: the active floor lights up, the rest step back */
+.tower__nav:has(.floor:hover, .floor:focus-visible) .floor:not(:hover, :focus-visible) {
+  opacity: 0.55;
+}
+.floor:is(:hover, :focus-visible),
+.level--b1 .floor:is(:hover, :focus-visible) {
+  background: var(--race-100);
+}
+
+.floor__facade {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.45fr 1fr 1fr;
+  align-items: center;
+  column-gap: 5%;
+  padding: 0 5%;
+}
+
+/* Windows */
+.win {
+  position: relative;
+  height: 54%;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+  transition: background-color 0.2s ease;
+}
+.win:not(.win--detail)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px solid var(--ink);
+}
+.win:not(.win--detail)::after {
+  content: '';
+  position: absolute;
+  top: 18%;
+  left: 14%;
+  width: 22%;
+  height: 34%;
+  border-left: 1px solid var(--grid-major);
+  transform: skewX(-20deg);
+}
+/* Windows read as glass against the lit floor */
+.floor:is(:hover, :focus-visible) .win:not(.win--detail) {
+  background: var(--paper);
+}
+.win svg {
+  position: absolute;
+  inset: 6%;
+  width: 88%;
+  height: 88%;
+}
+
+/* Central bay + racing door (two leaves, one white stripe each, meeting at the seam) */
+.bay {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  border-inline: var(--line-guide);
+}
+.bay__unit {
+  margin-bottom: 5%;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: max(9px, calc(var(--fh) * 0.13));
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.door {
+  display: flex;
+  width: 54%;
+  height: 70%;
+  gap: 1px;
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  transform-origin: 50% 100%;
+  transition: transform 0.25s var(--ease-out);
+}
+.floor:is(:hover, :focus-visible) .door {
+  transform: scale(1.05);
+}
+.door__leaf {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: var(--race);
+}
+.door__stripe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 18%;
+  background: var(--paper);
+}
+.door__leaf--l .door__stripe {
+  right: 16%;
+}
+.door__leaf--r .door__stripe {
+  left: 16%;
+}
+.door__leaf::after {
+  content: '';
+  position: absolute;
+  inset: -10% -60%;
+  background: linear-gradient(100deg, transparent 42%, color-mix(in srgb, var(--paper) 55%, transparent) 50%, transparent 58%);
+  transform: translateX(-70%);
+  transition: transform 0.6s var(--ease-out);
+}
+.floor:is(:hover, :focus-visible) .door__leaf::after {
+  transform: translateX(70%);
+}
+
+/* Plate sign outside the facade: "02 ─── PROYECTOS" + unit */
+.plate {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  transition: transform 0.3s var(--ease-out);
+}
+.plate::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 16px;
+  border-top: var(--line-guide);
+}
+.plate__row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.plate__code {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--race-700);
+}
+.plate__line {
+  width: 30px;
+  border-top: 1.5px dashed var(--muted);
+  transition:
+    width 0.3s var(--ease-out),
+    border-color 0.2s ease;
+}
+.plate__label {
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+.plate__unit {
+  padding-left: calc(2ch + var(--s-2) + 30px + var(--s-2));
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.floor:is(:hover, :focus-visible) .plate {
+  transform: translate(6px, -50%);
+}
+.floor:is(:hover, :focus-visible) .plate__line {
+  width: 40px;
+  border-top-style: solid;
+  border-color: var(--race);
+}
+.floor:is(:hover, :focus-visible) .plate__unit {
+  padding-left: calc(2ch + var(--s-2) + 40px + var(--s-2));
+}
+
+/* ───────── PH setback + railing, roof ───────── */
+.level--ph .floor {
+  width: 78%;
+  margin-inline: auto;
+}
+.level--ph .plate {
+  left: calc(100% + 16px + var(--tw) * 0.11);
+}
+.level--ph .plate::before {
+  width: calc(16px + var(--tw) * 0.11);
+}
+.level--ph::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28%;
+  border-top: 1.5px solid var(--ink);
+  background: repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 9px);
+  opacity: 0.85;
+}
+.level--ph .floor__facade {
+  grid-template-columns: 1fr 1.45fr 1fr;
+}
+.level--ph .win--0,
+.level--ph .win--3 {
+  display: none;
+}
+
+.roof {
+  position: relative;
+  width: 78%;
+  height: var(--roof-h);
+  margin-inline: auto;
+}
+.roof__tank {
+  position: absolute;
+  bottom: 0;
+  left: 12%;
+  height: 64%;
+  width: auto;
+}
+.roof__mast {
+  position: absolute;
+  bottom: 0;
+  right: 16%;
+  height: 100%;
+  width: auto;
+}
+.tank__stand,
+.tank__band,
+.mast__pole {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.tank__drum,
+.tank__lid {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.mast__lamp {
+  fill: var(--lamp);
+  animation: torre-lamp 2.8s ease-in-out infinite;
+}
+.mast__halo {
+  fill: var(--lamp);
+  opacity: 0.22;
+  animation: torre-lamp 2.8s ease-in-out infinite;
+}
+
+/* ───────── Street (between PB and B1) ───────── */
+.street {
+  position: relative;
+  z-index: 2;
+  height: var(--street-h);
+  pointer-events: none;
+}
+.street::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -100vw;
+  right: -100vw;
+  background:
+    linear-gradient(90deg, var(--paper) 0 50%, transparent 50%) 0 55% / 28px 2px repeat-x,
+    var(--grid);
+  border-top: var(--line);
+  border-bottom: var(--line);
+}
+.street__sign {
+  position: absolute;
+  right: calc(100% + var(--fh) * 0.5);
+  bottom: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.street__sign::after {
+  content: '';
+  width: 1.5px;
+  height: calc(var(--fh) * 0.45);
+  background: var(--ink);
+}
+.street__sign-plate {
+  padding: 3px 6px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: max(9px, calc(var(--fh) * 0.15));
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.ramp {
+  position: absolute;
+  top: 100%;
+  right: 100%;
+  width: calc(var(--fh) * 2.1);
+  height: var(--fh);
+}
+.ramp__cut {
+  fill: var(--paper);
+}
+.ramp__edge {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.street__parked {
+  position: absolute;
+  left: 3%;
+  bottom: 18%;
+  width: calc(var(--fh) * 1.7);
+}
+.street__lane {
+  position: absolute;
+  left: -60vw;
+  right: -60vw;
+  bottom: 6%;
+  height: calc(var(--fh) * 0.62);
+  animation: torre-lane 18s linear 2.5s infinite;
+}
+.street__car {
+  position: absolute;
+  right: 100%;
+  bottom: 0;
+  width: calc(var(--fh) * 2.3);
+}
+
+/* 4x4: line art, A/T tyres, light bar */
+.truck__body {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.truck__glass {
+  fill: var(--race-100);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.truck__sill {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.truck__lightbar,
+.truck__spare,
+.truck__tire {
+  fill: var(--ink);
+}
+.truck__lamps rect {
+  fill: var(--lamp);
+}
+.truck__tread {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 2.4;
+  stroke-dasharray: 3 2.6;
+}
+.truck__rim {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+/* GT3 #42: racing blue, two white stripes, white roundel */
+.gt3__body {
+  fill: var(--race);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.gt3__glass,
+.gt3__wing,
+.gt3__tire {
+  fill: var(--ink);
+}
+.gt3__stripe {
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+.gt3__roundel {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 0.8;
+}
+.gt3__num {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 9px;
+  fill: var(--ink);
+}
+.gt3__rim {
+  fill: var(--grid-major);
+}
+.gt3__wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: torre-spin 0.4s linear infinite;
+}
+
+/* ───────── Underground (B1) ───────── */
+.floors--below {
+  position: relative;
+  isolation: isolate;
+}
+.floors--below::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: calc(var(--fh) * -1);
+  left: -100vw;
+  right: -100vw;
+  background: repeating-linear-gradient(-45deg, var(--grid-major) 0 1px, transparent 1px 9px) var(--paper);
+}
+.level--b1 .floor {
+  background: var(--race-100);
+}
+.level--b1 .win {
+  align-self: start;
+  margin-top: 14%;
+  height: 26%;
+  background: repeating-linear-gradient(0deg, var(--ink) 0 1px, transparent 1px 4px) var(--paper);
+}
+.level--b1 .win::before,
+.level--b1 .win::after {
+  display: none;
+}
+
+/* ───────── Window details ───────── */
+.win--detail {
+  background: var(--race-100);
+}
+
+/* Cat (04) */
+.cat__body,
+.cat__face,
+.cat__ear {
+  fill: var(--ink);
+}
+.cat__tail {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+}
+.cat__eyes {
+  fill: var(--lamp);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cat__ear {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.floor:is(:hover, :focus-visible) .cat__ear--l {
+  animation: torre-ear-l 0.6s ease-in-out 2;
+}
+.floor:is(:hover, :focus-visible) .cat__ear--r {
+  animation: torre-ear-r 0.6s ease-in-out 0.15s 2;
+}
+.floor:is(:hover, :focus-visible) .cat__tail {
+  animation: torre-tail 1.2s ease-in-out infinite;
+}
+.floor:is(:hover, :focus-visible) .cat__eyes {
+  animation: torre-blink 1.6s ease-in-out 0.2s infinite;
+}
+
+/* Vinyl (05) */
+.vinyl__plinth {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.vinyl__record {
+  fill: var(--ink);
+}
+.vinyl__groove {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 0.6;
+}
+.vinyl__label {
+  fill: var(--race);
+}
+.vinyl__mark,
+.vinyl__spindle {
+  fill: var(--paper);
+}
+.vinyl__arm {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.vinyl__disc {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: torre-spin 2.4s linear infinite;
+}
+
+/* Rack LEDs (03) */
+.rack__frame {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+.rack__unit {
+  fill: var(--race-100);
+  stroke: var(--ink);
+  stroke-width: 0.8;
+}
+.rack__led {
+  fill: var(--race);
+}
+.rack__led--1 {
+  fill: var(--muted);
+  animation: torre-led 1.7s steps(1, end) 0.3s infinite;
+}
+.rack__led--0 {
+  animation: torre-led 2.3s steps(1, end) infinite;
+}
+.rack__led--2 {
+  fill: var(--lamp);
+  animation: torre-led 2.9s steps(1, end) 0.9s infinite;
+}
+
+/* ───────── Keyframes (all slow: nothing flashes > 3/s) ───────── */
+@keyframes torre-lamp {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes torre-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes torre-led {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0.25;
+  }
+}
+@keyframes torre-lane {
+  0% {
+    transform: translateX(0);
+  }
+  14%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes torre-ear-l {
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+@keyframes torre-ear-r {
+  50% {
+    transform: rotate(14deg);
+  }
+}
+@keyframes torre-tail {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+@keyframes torre-blink {
+  0%,
+  44%,
+  56%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* ───────── Motion off / paused ───────── */
+.motion-off .scene *,
+.motion-off .scene *::before,
+.motion-off .scene *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.motion-off .street__lane {
+  display: none;
+}
+body.room-open .scene *,
+body.is-tweening .scene * {
+  animation-play-state: paused !important;
+}
+@media (scripting: none) and (prefers-reduced-motion: reduce) {
+  .scene * {
+    animation: none !important;
+  }
+}
+
+/* ───────── Stacked layout (< 900px): hero above, tower fits 100svh − header ───────── */
+@media (max-width: 899px) {
+  .scene {
+    --fh: clamp(48px, (100svh - var(--header-h) - 40px) / 10.2, 72px);
+  }
+}
+
+/* ───────── Mobile (< 768px): 92vw tower, plates inside the floor ───────── */
+@media (max-width: 767px) {
+  .scene {
+    --roof-h: 40px;
+    --street-h: 26px;
+    --fh: max(48px, (100svh - var(--header-h) - var(--roof-h) - var(--street-h) - 16px) / 8.5);
+    --tw: 92vw;
+    --left-room: 0px;
+    --plate-room: 0px;
+    min-height: 0;
+  }
+  .floor__facade {
+    grid-template-columns: 1.35fr 1fr 1fr;
+    padding-left: 46%;
+    column-gap: 6%;
+  }
+  .win--0,
+  .win--1 {
+    display: none;
+  }
+  .win {
+    height: 50%;
+  }
+  .plate {
+    left: 4%;
+    max-width: 40%;
+    gap: 0;
+  }
+  .plate::before,
+  .plate__unit {
+    display: none;
+  }
+  .plate__row {
+    flex-wrap: wrap;
+    row-gap: 0;
+    column-gap: 6px;
+  }
+  .plate__line {
+    display: none;
+  }
+  .plate__label {
+    flex-basis: 100%;
+    font-size: var(--fs-xs);
+    line-height: 1.25;
+    white-space: normal;
+  }
+  .floor:is(:hover, :focus-visible) .plate {
+    transform: translate(3px, -50%);
+  }
+  .level--ph .plate {
+    left: 4%;
+  }
+  /* PH is 78 % wide: widen its facade back to the full tower width (1 / .78) so the
+     bay sits on the same axis as every other floor. */
+  .level--ph .floor__facade {
+    left: -14.103%;
+    right: -14.103%;
+    grid-template-columns: 1.35fr 1fr 1fr;
+    /* % padding resolves against the (78 %) floor, so scale it back: 46 % / .78, 5 % / .78 */
+    padding-left: 58.974%;
+    padding-right: 6.41%;
+  }
+  .level--ph .win--2 {
+    display: block;
+  }
+  .street__sign,
+  .ramp {
+    display: none;
+  }
+  .street__parked {
+    left: auto;
+    right: 2%;
+    bottom: 22%;
+    width: calc(var(--fh) * 1.2);
+  }
+  .street__car {
+    width: calc(var(--fh) * 1.7);
+  }
+  .bay__unit {
+    display: none;
+  }
+}

@@ -1,0 +1,576 @@
+/* Print = a clean 2-page A4 CV built from the rooms' static HTML. Owner: rooms (this round).
+   The engine moves an open room back into #rooms on beforeprint. The CV header (name, role,
+   contact) is print-only markup inside the Perfil room; everything decorative is .screen-only.
+   Selectors carry an `html:root` prefix so they beat the same-specificity screen rules in
+   base.css / rooms.css, which load after this file. */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm 12mm;
+  }
+
+  html,
+  body,
+  html:root .world,
+  html:root .room-shell {
+    background: #fff !important;
+  }
+
+  body {
+    margin: 0;
+    color: #000;
+    font-family: var(--font-sans);
+    font-size: 9.5pt;
+    line-height: 1.38;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* ---- engine chrome, tower, quick cover, interactive bits */
+  html:root .skip-link,
+  html:root .site-header,
+  html:root .world,
+  html:root .hero,
+  html:root .quick,
+  html:root .room-shell,
+  html:root .sheet-scrim,
+  html:root .doorway,
+  html:root .elevator,
+  html:root .intro,
+  html:root .toast,
+  html:root .boot-status,
+  html:root #announcer,
+  html:root form,
+  html:root button,
+  html:root iframe,
+  html:root [data-noprint],
+  html:root .screen-only,
+  html:root #room-contacto,
+  html:root #room-garage {
+    display: none !important;
+  }
+
+  html:root main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  html:root .rooms {
+    display: block !important;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  html:root .rooms > .room-content {
+    display: block !important;
+    border: 0 !important;
+    margin: 0 0 7pt;
+    padding: 0;
+  }
+
+  html:root [data-reveal] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  /* ---- plain, extractable text: no tracking, no case or width tricks */
+  html:root .rm,
+  html:root .rm * {
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    font-stretch: 100% !important;
+    color: #000 !important;
+    background: none !important;
+    border-color: #000;
+  }
+
+  html:root .rm {
+    max-width: none;
+    padding: 0;
+    font-size: 9.5pt;
+    line-height: 1.38;
+  }
+
+  html:root .rm h2,
+  html:root .rm h3,
+  html:root .rm h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  html:root .rm li,
+  html:root .rm tr,
+  html:root .rm .xp-tc__head,
+  html:root .rm .pj-bay,
+  html:root .rm .ed-card,
+  html:root .rm .st-row,
+  html:root .rm .nf-unit {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  html:root .rm a {
+    text-decoration: none;
+  }
+
+  html:root .rm-subhead::after,
+  html:root .rm-plate,
+  html:root .xp-leg,
+  html:root .pj-shutter,
+  html:root .st-cat,
+  html:root .ed-card__lanyard,
+  html:root .ed-card__slot,
+  html:root .ed-card__holo,
+  html:root .ed-card__code,
+  html:root .ed-card__mono,
+  html:root .ed-card__inner::after,
+  html:root .nf-unit__ear,
+  html:root .nf-unit__leds,
+  html:root .nf-unit__glyph,
+  html:root .nf-unit__vent,
+  html:root .nf-focus__title,
+  html:root .pj-bay__did,
+  html:root .pj-bay__sub,
+  html:root .st-spec .rm-subhead {
+    display: none !important;
+  }
+
+  /* Section heading (every room's h2 and the CV header's sub-headings). */
+  html:root .rm .room-title,
+  html:root .pf-cv__h {
+    display: block;
+    width: auto;
+    margin: 0 0 3pt;
+    padding: 0 0 1.5pt;
+    font-size: 11.5pt;
+    font-weight: 800;
+    line-height: 1.2;
+    border-bottom: 0.75pt solid #000;
+  }
+
+  html:root .rm-head {
+    max-width: none;
+  }
+
+  html:root .rm-lede {
+    margin: 0 0 3pt;
+    font-size: 9.5pt;
+  }
+
+  html:root .rm-subhead {
+    display: block;
+    margin: 4pt 0 1pt;
+    font-size: 9.5pt;
+    font-weight: 700;
+  }
+
+  /* Chips → comma-separated inline list. */
+  html:root .rm-chips,
+  html:root .rm-chip {
+    display: inline;
+    padding: 0;
+    border: 0;
+    font: inherit;
+  }
+
+  html:root .rm-chip + .rm-chip::before {
+    content: ', ';
+  }
+
+  /* ---- Perfil: CV header */
+  html:root .pf-cv__name {
+    font-size: 19pt;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  html:root .pf-cv__role {
+    margin-top: 1pt;
+    font-size: 10.5pt;
+    font-weight: 600;
+  }
+
+  html:root .pf-cv__contact {
+    margin: 2pt 0 7pt;
+    font-size: 9pt;
+  }
+
+  html:root .pf-cv__summary {
+    margin-bottom: 5pt;
+  }
+
+  html:root .pf-cv__results {
+    columns: 2;
+    column-gap: 14pt;
+    padding-left: 10pt;
+    list-style: disc;
+  }
+
+  html:root .pf-cv__results li {
+    margin-bottom: 1pt;
+  }
+
+  /* ---- Experiencia */
+  html:root .xp-tcs {
+    display: block;
+    margin: 0;
+  }
+
+  html:root .xp-tc {
+    padding: 0;
+    margin: 0 0 5pt;
+  }
+
+  html:root .xp-tc__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 10pt;
+  }
+
+  html:root .xp-tc__meta {
+    grid-column: 2;
+    grid-row: 1;
+    display: block;
+  }
+
+  html:root .xp-tc__period {
+    font-family: var(--font-sans);
+    font-size: 9pt;
+  }
+
+  html:root .xp-tc__role {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    font-size: 10pt;
+    font-weight: 700;
+  }
+
+  html:root .xp-tc__context,
+  html:root .xp-tc__stack {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 9pt;
+  }
+
+  html:root .xp-tc__place {
+    display: inline;
+    margin: 0;
+    font-size: inherit;
+  }
+
+  html:root .xp-split,
+  html:root .xp-split tbody,
+  html:root .xp-split tr,
+  html:root .xp-split td {
+    display: block;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0 !important;
+    font-size: 9.5pt;
+  }
+
+  html:root .xp-split {
+    margin-top: 2pt;
+  }
+
+  html:root .xp-split caption,
+  html:root .xp-split thead,
+  html:root .xp-split__id {
+    display: none !important;
+  }
+
+  html:root .xp-split td {
+    display: list-item;
+    list-style: disc outside;
+    margin-left: 11pt;
+    line-height: 1.34;
+  }
+
+  /* ---- Proyectos */
+  html:root .pj-bays {
+    display: block;
+    margin: 0;
+  }
+
+  html:root .pj-bay {
+    display: block;
+    margin: 0 0 4pt;
+    border: 0;
+  }
+
+  html:root .pj-bay__opening {
+    margin: 0;
+    border: 0;
+    overflow: visible;
+  }
+
+  html:root .pj-bay__body {
+    padding: 0 !important;
+  }
+
+  html:root .pj-bay__title {
+    font-size: 10pt;
+    font-weight: 700;
+  }
+
+  html:root .pj-bay__meta {
+    font-size: 9pt;
+    font-style: italic;
+  }
+
+  html:root .pj-bay__summary {
+    margin: 0;
+    font-size: 9.5pt;
+  }
+
+  html:root .pj-bay__stack {
+    font-size: 9pt;
+  }
+
+  html:root .pj-bay__stack::before {
+    content: 'Stack: ';
+  }
+
+  /* ---- Infraestructura (focus text + compact list) */
+  html:root .nf-focus {
+    display: block;
+    margin: 0;
+  }
+
+  html:root .nf-focus__text {
+    max-width: none;
+    margin: 0 0 2pt;
+    font-size: 9.5pt;
+  }
+
+  html:root .nf-rack {
+    padding: 0;
+    border: 0;
+  }
+
+  html:root .nf-rack::before,
+  html:root .nf-rack::after {
+    display: none;
+  }
+
+  html:root .nf-units {
+    display: block;
+    columns: 2;
+    column-gap: 14pt;
+  }
+
+  html:root .nf-unit {
+    min-height: 0;
+    margin: 0 0 1.5pt 11pt;
+    padding: 0;
+    border: 0;
+    display: list-item;
+    list-style: disc outside;
+  }
+
+  html:root .nf-unit__text,
+  html:root .nf-unit__title,
+  html:root .nf-unit__desc {
+    display: inline;
+    font-size: 9.5pt;
+  }
+
+  html:root .nf-unit__title {
+    font-weight: 700;
+  }
+
+  /* ---- Habilidades */
+  html:root .st-sheet {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  html:root .st-sheet__head {
+    padding: 0;
+    border: 0;
+  }
+
+  html:root .st-sheet__head .room-title {
+    margin-top: 0;
+  }
+
+  html:root .st-core {
+    margin: 0 0 2pt;
+    padding: 0;
+    border: 0;
+  }
+
+  html:root .st-core__title,
+  html:root .st-core__list,
+  html:root .st-core__item {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 9.5pt;
+  }
+
+  html:root .st-core__title {
+    font-weight: 700;
+  }
+
+  html:root .st-core__title::before {
+    display: none;
+  }
+
+  html:root .st-core__title::after {
+    content: ': ';
+  }
+
+  html:root .st-core__item {
+    font-weight: 400;
+  }
+
+  html:root .st-core__item + .st-core__item::before {
+    content: ', ';
+  }
+
+  html:root .st-spec,
+  html:root .st-also {
+    margin: 0;
+  }
+
+  html:root .st-rows {
+    columns: 2;
+    column-gap: 14pt;
+  }
+
+  html:root .st-row {
+    display: block;
+    padding: 0;
+    margin: 0 0 1.5pt;
+    border: 0 !important;
+  }
+
+  html:root .st-row__key,
+  html:root .st-row__val,
+  html:root .st-items,
+  html:root .st-items li {
+    display: inline;
+    margin: 0;
+    font-size: 9.5pt;
+  }
+
+  html:root .st-row__key {
+    font-weight: 700;
+  }
+
+  html:root .st-row__key::after {
+    content: ': ';
+  }
+
+  html:root .st-items li:not(:last-child)::after {
+    content: ', ';
+    margin: 0;
+  }
+
+  html:root .st-also .rm-subhead,
+  html:root .st-also__list,
+  html:root .st-also__list li,
+  html:root .st-also__name,
+  html:root .st-also__note {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-family: var(--font-sans);
+    font-size: 9.5pt;
+  }
+
+  html:root .st-also .rm-subhead::after {
+    display: inline !important;
+    content: ': ';
+    border: 0;
+  }
+
+  html:root .st-also__list li + li::before {
+    content: ', ';
+  }
+
+  /* ---- Formación */
+  html:root .ed-cards {
+    display: block;
+    margin: 0;
+  }
+
+  html:root .ed-card {
+    padding: 0;
+    margin: 0 0 1.5pt;
+  }
+
+  html:root .ed-card__inner {
+    padding: 0;
+    border: 0;
+    overflow: visible;
+  }
+
+  html:root .ed-card__row,
+  html:root .ed-card__main {
+    display: block;
+    padding: 0;
+  }
+
+  html:root .ed-card__title {
+    display: inline;
+    font-size: 9.5pt;
+    font-weight: 700;
+  }
+
+  html:root .ed-card__title::after {
+    content: ' — ';
+    font-weight: 400;
+  }
+
+  html:root .ed-card__school {
+    display: inline;
+    font-size: 9.5pt;
+  }
+
+  html:root .ed-more {
+    margin: 3pt 0 0;
+  }
+
+  html:root .ed-tiles {
+    display: block;
+    columns: 2;
+    column-gap: 14pt;
+  }
+
+  html:root .ed-tile {
+    display: block;
+    margin: 0 0 1pt;
+    padding: 0;
+    border: 0 !important;
+  }
+
+  html:root .ed-tile__name,
+  html:root .ed-tile__by,
+  html:root .ed-langs,
+  html:root .ed-lang {
+    display: inline;
+    font-size: 9.5pt;
+    font-weight: 400;
+  }
+
+  html:root .ed-tile--langs .ed-tile__name,
+  html:root .ed-lang strong {
+    font-weight: 700;
+  }
+}
