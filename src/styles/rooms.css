@@ -569,6 +569,7 @@
 }
 
 .xp-tc__place {
+  display: block;
   margin: var(--s-1) 0 var(--s-3);
   font-size: var(--fs-sm);
   color: var(--muted);
