@@ -1,0 +1,36 @@
+// Runtime messages used by browser enhancers (contact form + copy toast).
+
+export const msg = {
+  copied: 'Copiado.',
+  copyFailed: 'No se pudo copiar. Selecciona el correo manualmente.',
+  send: 'Enviar mensaje',
+  sending: 'Enviando…',
+  sent: 'Mensaje enviado. Gracias, te respondo por correo.',
+  verify: 'Completa la verificación antes de enviar.',
+  verifyLoading: 'Cargando verificación…',
+  verifyFailed: 'No se pudo cargar la verificación. Escríbeme directo al correo.',
+  network: 'No se pudo enviar. Revisa tu conexión o escríbeme directo al correo.',
+  fixFields: 'Revisa los campos marcados.',
+  reference: 'Referencia',
+  api: {
+    generic: 'No se pudo enviar el mensaje. Intenta de nuevo o escríbeme directo al correo.',
+    turnstile: 'No pudimos verificar que eres humano. Completa la verificación de nuevo.',
+    tooLarge: 'Mensaje demasiado largo. Recórtalo un poco e intenta de nuevo.',
+    rateLimited: 'Demasiados envíos seguidos. Podrás intentar de nuevo en un minuto.',
+    unavailable: 'El servicio no está disponible en este momento. Intenta más tarde o escríbeme directo al correo.',
+    internal: 'Ocurrió un error al enviar. Escríbeme directo al correo.',
+  },
+  errors: {
+    nameRequired: 'Escribe tu nombre.',
+    nameShort: 'El nombre debe tener al menos 2 caracteres.',
+    nameLong: 'El nombre admite hasta 100 caracteres.',
+    nameInvalid: 'El nombre contiene caracteres no válidos.',
+    emailRequired: 'Escribe tu correo.',
+    emailInvalid: 'Escribe un correo válido, por ejemplo nombre@dominio.com.',
+    emailLong: 'El correo admite hasta 254 caracteres.',
+    messageRequired: 'Escribe tu mensaje.',
+    messageShort: 'El mensaje debe tener al menos 10 caracteres.',
+    messageLong: 'El mensaje admite hasta 5000 caracteres.',
+    messageInvalid: 'El mensaje contiene caracteres no válidos.',
+  },
+} as const
