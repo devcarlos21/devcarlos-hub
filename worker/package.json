@@ -1,0 +1,22 @@
+{
+  "name": "la-torre-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Edge API (contact form, health, status) and static asset host for the La Torre portfolio, on Cloudflare Workers.",
+  "type": "module",
+  "scripts": {
+    "build:site": "node scripts/build-site.mjs",
+    "dev": "wrangler dev",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "pnpm run typecheck && pnpm run test"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261021.1",
+    "typescript": "5.9.3",
+    "vitest": "5.0.5",
+    "wrangler": "4.151.3"
+  },
+  "packageManager": "pnpm@12.18.0"
+}

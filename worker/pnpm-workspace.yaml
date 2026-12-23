@@ -1,0 +1,9 @@
+# Standalone pnpm project (isolated from the frontend at the repo root).
+
+# Supply-chain hygiene: refuse packages published less than 14 days ago.
+minimumReleaseAge: 20160
+
+# Only these packages may run install scripts (native binaries).
+allowBuilds:
+  esbuild: true
+  workerd: true

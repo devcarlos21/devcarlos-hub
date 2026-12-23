@@ -1,0 +1,20 @@
+# Security headers for the static site (Workers Static Assets `_headers`).
+# Source of truth lives here; `pnpm run build:site` copies it to ../dist/_headers.
+# API responses (/api/*) set their own, stricter headers in the Worker.
+#
+# CSP allows: own bundle, Google Fonts (CSS + font files), Turnstile (script + iframe),
+# same-origin fetch to /api. No inline scripts, no eval.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+# Vite emits content-hashed files under /assets: cache forever.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

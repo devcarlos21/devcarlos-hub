@@ -1,0 +1,20 @@
+# Copy to .dev.vars for `pnpm dev` (wrangler dev). .dev.vars is git-ignored.
+#
+# `pnpm dev` first runs build:site, which needs SITE_URL and VITE_TURNSTILE_SITE_KEY
+# in the shell or repo-root .env.production (those are site build vars, not Worker vars),
+# e.g. SITE_URL=http://localhost:8787 VITE_TURNSTILE_SITE_KEY=<dev widget site key> pnpm dev
+#
+# Turnstile: create a separate "dev" widget whose hostname list contains
+# "localhost" and put its secret here. Cloudflare's dummy test keys
+# (1x0000…AA) answer with hostname "example.com" and no action, so the Worker
+# correctly rejects them (TURNSTILE_FAILED, logged as action_mismatch).
+TURNSTILE_SECRET_KEY=REPLACE_WITH_DEV_WIDGET_SECRET
+
+ENVIRONMENT=development
+# 5173 = Vite dev server (proxying /api to wrangler), 8787 = wrangler dev itself.
+ALLOWED_ORIGINS=http://localhost:5173,http://localhost:8787
+TURNSTILE_ALLOWED_HOSTNAMES=localhost
+
+# CONTACT_FROM / CONTACT_TO come from wrangler.toml so they always match the
+# send_email binding restrictions. Locally, wrangler simulates delivery and
+# writes the email to disk instead of sending it.

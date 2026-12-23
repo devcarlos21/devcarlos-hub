@@ -1,0 +1,71 @@
+# la-torre — static site + edge API on one Cloudflare Worker.
+# Docs: ../docs/backend.md
+#
+# Placeholders to replace before the first deploy:
+#   REPLACE_DOMAIN               your apex domain on Cloudflare, e.g. example.com
+#   REPLACE_VERIFIED_DESTINATION the inbox verified in Email Routing (where messages land)
+#
+# Secrets (never in this file):
+#   wrangler secret put TURNSTILE_SECRET_KEY
+
+name = "la-torre"
+main = "src/index.ts"
+compatibility_date = "2026-10-15"
+
+# Serve only through the custom domain, so zone-level WAF / rate-limit rules
+# always apply. workers.dev and preview URLs would bypass them.
+workers_dev = false
+preview_urls = false
+routes = [
+  { pattern = "REPLACE_DOMAIN", custom_domain = true },
+]
+
+# Every `wrangler deploy` / `wrangler dev` first builds the site and installs
+# config/_headers into ../dist, so a deploy can never ship without CSP/HSTS.
+# Requires SITE_URL and VITE_TURNSTILE_SITE_KEY (the script fails fast otherwise).
+# Note: wrangler runs build.command from the directory it is invoked in (not
+# relative to this file), so always run wrangler from worker/ (e.g. `pnpm exec wrangler deploy`).
+[build]
+command = "pnpm run build:site"
+cwd = "."
+# Only re-run the (slow) site build in `wrangler dev` when the headers change;
+# iterate on the frontend with the Vite dev server instead.
+watch_dir = "config"
+
+# Vite build output of the frontend (built by the [build] step above).
+# Static requests are free and never invoke the Worker; only /api/* does.
+[assets]
+directory = "../dist"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*"]
+
+[vars]
+ENVIRONMENT = "production"
+# Exact origins allowed to call the API (comma-separated, no trailing slash).
+ALLOWED_ORIGINS = "https://REPLACE_DOMAIN"
+# Optional override of hostnames accepted from Turnstile siteverify
+# (defaults to the hostnames in ALLOWED_ORIGINS).
+# TURNSTILE_ALLOWED_HOSTNAMES = "REPLACE_DOMAIN"
+CONTACT_FROM = "contacto@REPLACE_DOMAIN"
+CONTACT_TO = "REPLACE_VERIFIED_DESTINATION"
+# BUILD_VERSION / BUILD_COMMIT / BUILD_TIME are injected at deploy time:
+#   wrangler deploy --var BUILD_COMMIT:$(git rev-parse --short HEAD) ...
+
+# Per-IP limit for POST /api/contact (period must be 10 or 60 seconds).
+# namespace_id is any account-unique integer you choose.
+[[ratelimits]]
+name = "CONTACT_RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+# Cloudflare Email Routing "send email" binding. Locked to a single verified
+# destination and a single sender: even a compromised Worker cannot spam others.
+[[send_email]]
+name = "CONTACT_EMAIL"
+destination_address = "REPLACE_VERIFIED_DESTINATION"
+allowed_sender_addresses = ["contacto@REPLACE_DOMAIN"]
+
+[observability]
+enabled = true
+head_sampling_rate = 1
